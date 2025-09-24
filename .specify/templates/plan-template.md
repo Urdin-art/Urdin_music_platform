@@ -47,7 +47,16 @@
 ## Constitution Check
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- **I. Rich Media Experience**: Does the plan account for handling MP3, JPG/MP4, PNG, and VTT files?
+- **II. Advanced Playlist Management**: Is there a clear design for playlist manipulation, including reordering and exclusions?
+- **III. Comprehensive Player Controls**: Does the design specify all required player controls?
+- **IV. Configurability and Theming**: Is the configuration and theming mechanism clearly defined?
+- **V. Responsive & Modern UI**: Does the plan include tasks for responsive UI implementation and testing?
+- **VI. Offline First (PWA)**: Does the plan include PWA and offline caching considerations?
+- **VII. Data-Driven & Persistence**: Is the data model for the master song list and `localStorage` persistence defined?
+- **VIII. Statistics and Analytics**: Does the plan include the design for the analytics database and tracking implementation?
+- **IX. Backend Management**: Is the backend API for administration clearly designed?
+- **X. Graceful Degradation**: Does the plan account for database connection failures?
 
 ## Project Structure
 
@@ -209,4 +218,4 @@ ios/ or android/
 - [ ] Complexity deviations documented
 
 ---
-*Based on Constitution v2.1.1 - See `/memory/constitution.md`*
+*Based on Constitution v1.0.0 - See `.specify/memory/constitution.md`*

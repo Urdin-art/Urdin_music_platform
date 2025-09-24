@@ -1,50 +1,59 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+    Sync Impact Report:
+    - Version change: 0.0.0 → 1.0.0
+    - List of modified principles: Initial constitution created.
+    - Added sections: Core Principles, Technology Stack and Data Management, Backend and Administration, Governance.
+    - Removed sections: None.
+    - Templates requiring updates:
+        - ✅ .specify/templates/plan-template.md
+        - ✅ .specify/templates/spec-template.md
+        - ✅ .specify/templates/tasks-template.md
+    - Follow-up TODOs: None.
+-->
+# Urdin Music Platform Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Rich Media Experience
+The application must provide a rich media experience centered around MP3 audio playback. This includes mandatory support for JPG album art, with optional animated MP4 album art, PNG thumbnails for playlists, and VTT subtitles with HTML rendering.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Advanced Playlist Management
+The system will feature robust playlist capabilities. Users must be able to reorder tracks, create a personal "My List", and manage an exclusion list. Playlists are defined by external files referencing a master song catalog.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Comprehensive Player Controls
+A modern audio player is required, featuring a full suite of controls: autoplay, repeat, shuffle, mute, a time-scrubbing seek bar, and volume control.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Configurability and Theming
+The application's behavior and appearance must be highly configurable via external files. This includes navigation links, feature toggles (e.g., download/share buttons), and a powerful theming system for colors, backgrounds, and component styles, including a distinctive CRT effect for the subtitle display.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Responsive & Modern UI
+The user interface must be fully responsive, providing an optimal experience on both mobile and desktop devices. The layout is well-defined, including modals for terms, contact, and other interactions.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### VI. Offline First (PWA)
+The application must be an installable Progressive Web App (PWA) capable of offline operation. Songs cached for offline playback must be clearly marked in the UI.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### VII. Data-Driven & Persistence
+A central, master list of songs will serve as the single source of truth. User-specific data, including player settings, custom playlists, and UI state, must be persisted in `localStorage`. Each configuration file can define its own `localStorage` instance.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### VIII. Statistics and Analytics
+The application must track user engagement metrics, including visits, referrers, song plays (full and partial), downloads, shares, and PWA installations. All statistics are to be stored in a database.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### IX. Backend Management
+A secure, credential-protected backend is required. It must provide full CRUD (Create, Read, Update, Delete) functionality for all content and configuration files, including songs, playlists, and themes. It will also feature a dashboard for viewing and managing analytics data.
+
+### X. Graceful Degradation
+The application must remain functional even if the backend database is unavailable. Features relying on the database (like statistics tracking) must be disabled gracefully without interrupting the user experience or causing application errors. A notification of the state should be visible in the backend.
+
+## Technology Stack and Data Management
+
+The frontend will heavily utilize `localStorage` for persisting user preferences and session data, with instances scoped by the loaded configuration file. A relational or NoSQL database will store application-level statistics. The core data architecture relies on a master song list, with playlists and other configurations referencing it, ensuring data integrity and ease of management.
+
+## Backend and Administration
+
+A backend service, protected by credentials stored in the global configuration, provides administrative control over the platform. This includes content management (songs, playlists, themes, configuration files) and a comprehensive analytics dashboard with filtering and data export capabilities.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution is the primary guiding document for the project. All development, including feature implementation and refactoring, must adhere to these principles. Amendments to this constitution require a documented proposal, review, and an update to the version number following semantic versioning rules.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-09-24 | **Last Amended**: 2025-09-24
